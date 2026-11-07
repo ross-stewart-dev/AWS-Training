@@ -1,0 +1,17 @@
+# --- Secrets: never commit ---
+.aws/
+credentials
+*accessKeys*.csv
+.env
+.env.*
+*.pem
+*.key
+
+# --- Terraform state (can contain secrets) ---
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfvars
+
+# --- OS / editor ---
+.DS_Store
