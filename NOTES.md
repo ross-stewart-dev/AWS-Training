@@ -63,7 +63,3 @@ aws s3 ls s3://bucket --recursive                    # list files
 aws s3 rm s3://bucket --recursive                    # delete files
 git status / git switch -c <branch>
 ```
-
-## Open items
-- Confirm the root email for account <ACCOUNT_ID>; check other email addresses for other AWS accounts that may be costing money.
-- No IAM password policy set yet.
