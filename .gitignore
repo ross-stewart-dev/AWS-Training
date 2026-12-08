@@ -1,3 +1,7 @@
+# Terrform plan files
+tfplan
+*.tfplan
+
 # --- Secrets: never commit ---
 .aws/
 credentials
