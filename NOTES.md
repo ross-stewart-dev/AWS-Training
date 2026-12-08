@@ -1,9 +1,11 @@
 # AWS & DevOps Revision Notes
 
 ## Setup
+> Values like `<ACCOUNT_ID>`, `<ADMIN_USER>` and `<LOG_BUCKET>` are placeholders – real account identifiers are kept out of this public repo.
+
 - **AWS CLI** installed via Homebrew, signed in as IAM user `<ADMIN_USER>` (account `<ACCOUNT_ID>`, region `eu-west-2` London) with access keys in `~/.aws/credentials`.
 - **Secret protection:** `git-secrets` blocks commits containing AWS keys; a global gitignore and this repo's `.gitignore` keep credential files out of Git.
-- **GitHub:** logged in as `ross-stewart-dev`; this repo is private.
+- **GitHub:** `ross-stewart-dev`; this repo is public, with commits signed using the GitHub no-reply email.
 
 ---
 
@@ -40,11 +42,24 @@
 
 ---
 
-## Lesson 3 – Git team workflow (in progress)
-- Companies never push straight to `main`: **branch → commit → push → pull request → review → merge**.
-- `git status` – what's changed. *Untracked* = Git can see the file but has never saved it.
-- `origin` = the GitHub copy of the repo.
-- `git switch -c <name>` – create a branch and move onto it. Prefixes: `feature/`, `fix/`, `docs/`.
+## Lesson 3 – Git team workflow ✅
+**The flow – "switch → box it → seal it → send it → PR":**
+`git switch -c` → `git add` → `git commit` → `git push` → `gh pr create` → review → merge
+
+**Key ideas**
+- Everything in DevOps lives in Git (code, infrastructure, policies, pipelines): history, review, rollback, automation.
+- `git status` – what's changed. *Untracked* = Git can see it but has never saved it. *Staged* = in the box, ready to commit.
+- `origin` = the GitHub copy. "Up to date with origin" only reflects the last time Git checked – `git fetch`/`git pull` to refresh.
+- Name files in `git add` – avoid `git add .`, which is how secrets get committed.
+- **Conventional Commits:** `feat:` new work · `fix:` bug fix · `docs:` documentation · `chore:` housekeeping.
+- **Commit hash** = a fingerprint of the commit's content, author and parent. Change any of those → new hash.
+- **Git identity:** set `user.name` and `user.email`; use the GitHub **no-reply** email so your real address isn't public.
+- `git diff` – review exactly what changed (`-` removed, `+` added) before committing. Never commit what you haven't read.
+- **Merge methods:** merge commit (keeps every commit + a merge commit) · **squash** (one PR = one commit – easy to read and revert, most common) · rebase (replays commits in a straight line).
+- **Rebase rewrites hashes** → never rebase a branch others have pulled. *(Revisit hands-on later.)*
+- **Rewriting history** (`git filter-repo`, `--amend`, `reset --hard`) is only safe on commits nobody else has. Back up first. GitHub keeps PR commits forever, so cleaning history can mean recreating the repo.
+- **Branch protection ruleset** on `main`: PR required, no force pushes, no deletion. Tested – a direct push was rejected with `GH013`.
+- Private repos on GitHub Free can't use rulesets – they need a public repo or GitHub Pro.
 
 ---
 
@@ -61,5 +76,12 @@ aws s3api put-bucket-policy --policy file://...      # attach a policy
 aws cloudtrail create-trail / start-logging / get-trail-status / delete-trail
 aws s3 ls s3://bucket --recursive                    # list files
 aws s3 rm s3://bucket --recursive                    # delete files
-git status / git switch -c <branch>
+git status                                           # what's changed
+git switch -c <branch> / git branch -m <new-name>    # create / rename a branch
+git add <file> / git commit -m "type: message"       # stage / commit
+git push -u origin <branch>                          # send a new branch to GitHub
+git diff                                             # review changes before committing
+git log -1 --format='%h %ae | %s'                    # check the latest commit
+git reset --hard origin/main                         # make local main match GitHub (destroys local changes!)
+gh pr create / gh pr merge <n> --squash --delete-branch
 ```
