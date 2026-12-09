@@ -55,7 +55,6 @@ terraform apply tfplan
 ## Problems found and fixed
 
 - **Built manually first.** The network was first created and torn down with individual AWS CLI commands to understand each dependency. This required manual ID tracking and teardown ordering, and exposed a non-idempotent step that failed on re-run – the issues Terraform's state and dependency graph address.
-- **Caught before deployment by `terraform validate`:** a validation block outside its variable, `cidrsubnet` used in place of `cidrhost` (which would have rejected every input), and a route table association referencing an undeclared route table.
 
 ## Known limitation
 

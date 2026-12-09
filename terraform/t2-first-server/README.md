@@ -34,5 +34,3 @@ terraform apply tfplan
 ## Problems found and fixed
 
 - **Unexpected public IP.** `associate_public_ip_address = false` was ignored and the instance received a public IP. Checking the real state with the AWS CLI showed the default subnet's auto-assign setting was taking precedence because no `subnet_id` was set. Fixed by adding an explicit subnet, then verified the public IP was gone.
-- **Region typo caught in review.** The plan showed resources in `us-west-2` instead of `eu-west-2`; corrected before anything was created.
-- **Wrong resource edited during drift testing.** A console tag change landed on a terminated instance with the same Name tag. Resources are now identified by ID, not name.
