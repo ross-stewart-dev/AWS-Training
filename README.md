@@ -1,32 +1,32 @@
 # AWS & DevOps Training
 
-A hands-on AWS and DevOps portfolio. Everything here was built, tested and torn down on a real AWS account – with cost, security and team workflow treated as first-class concerns, the way they are in production.
+AWS and DevOps projects built, tested and torn down on a live AWS account, with security, cost control and team workflow applied throughout.
 
 ## Projects
 
 | Project | What it shows |
 |---|---|
-| [`terraform/t2-first-server`](terraform/t2-first-server) | First Terraform configuration: an EC2 server with a data-source AMI lookup, IMDSv2, default tagging, saved plans, drift detection and verified teardown |
-| [`cloudtrail`](cloudtrail) | S3 bucket policy for CloudTrail audit logging, protected against the confused deputy problem with `aws:SourceArn` |
-
-More projects are added as the training progresses (see [Roadmap](#roadmap)).
+| [`terraform/t3-vpc-web-server`](terraform/t3-vpc-web-server) | Reusable VPC with public and private subnets, explicit route tables, validated inputs and outputs |
+| [`terraform/t2-first-server`](terraform/t2-first-server) | EC2 instance with data-source AMI lookup, IMDSv2, default tagging, saved plans and drift detection |
+| [`cloudtrail`](cloudtrail) | S3 bucket policy for CloudTrail logging, scoped with `aws:SourceArn` to prevent confused deputy access |
 
 ## Practices used throughout
 
-- **Infrastructure as Code** – infrastructure is defined in Terraform, reviewed as a plan, and applied from a saved plan file so what was reviewed is exactly what gets built.
-- **Cost control** – no free tier: every resource is built, verified and destroyed in the same session; small Graviton instances; a monthly AWS budget with alerts at 50% and 100%; all resources tagged so anything left running can be found by tag.
-- **Security by default** – IMDSv2 enforced on EC2, S3 Block Public Access at account level, least-privilege resource policies, no public IPs unless needed.
-- **No secrets in Git** – `git-secrets` pre-commit scanning, a `.gitignore` covering credentials, Terraform state and plan files, and placeholders instead of account identifiers.
-- **Team Git workflow** – every change goes through a branch and pull request; `main` is protected by a ruleset (PR required, no force pushes, no deletion); squash merges and [Conventional Commits](https://www.conventionalcommits.org/).
-- **Verify, don't assume** – every change is checked against the real AWS state with the CLI or console.
+- **Infrastructure as Code** – Terraform with reviewed, saved plans: what is reviewed is exactly what is applied.
+- **Security by default** – IMDSv2, account-level S3 Block Public Access, least-privilege policies, private-by-default networking.
+- **Cost control** – AWS Budgets alerting, consistent tagging, and every environment destroyed after testing.
+- **No secrets in Git** – `git-secrets` pre-commit scanning, state and plan files ignored, placeholders for account identifiers.
+- **Team workflow** – branch and pull request for every change, protected `main`, squash merges, [Conventional Commits](https://www.conventionalcommits.org/).
+- **Verification** – every change confirmed against live AWS state.
 
 ## Repository layout
 
 ```
 .
-├── cloudtrail/              # CloudTrail S3 bucket policy (template)
+├── cloudtrail/              # CloudTrail S3 bucket policy
 ├── terraform/
-│   └── t2-first-server/     # First Terraform project
+│   ├── t2-first-server/     # First Terraform project
+│   └── t3-vpc-web-server/   # Custom VPC
 ├── NOTES.md                 # Revision notes for each lesson
 └── README.md
 ```
