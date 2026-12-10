@@ -12,3 +12,8 @@ output "private_subnet_id" {
   description = "ID of the private subnet"
   value       = aws_subnet.private.id
 }
+
+output "web_url" {
+  description = "Open this in a web browser"
+  value       = "http://${aws_instance.web.public_ip}"
+}

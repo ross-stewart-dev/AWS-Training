@@ -33,3 +33,13 @@ variable "private_subnet_cidr" {
   type        = string
   default     = "10.50.20.0/24"
 }
+
+variable "my_ip_cidr" {
+  description = "Your public IP as a /32, the only address allowed to reach the web server"
+  type        = string
+
+  validation {
+    condition     = can(cidrhost(var.my_ip_cidr, 0))
+    error_message = "my_ip_cidr must be a CIDR, e.g 203.0.113.10/32"
+  }
+}
