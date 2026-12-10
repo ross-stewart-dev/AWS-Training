@@ -1,6 +1,6 @@
-# T3 – VPC network
+# T3 – VPC and web server
 
-A reusable Terraform configuration for a custom VPC with public and private subnets in `eu-west-2`. Region, availability zone and address ranges are input variables, so the same code can build other environments.
+A reusable Terraform configuration for a custom VPC with public and private subnets in `eu-west-2`, and an nginx web server in the public subnet that only accepts HTTP from a single, caller-supplied IP address.
 
 ## Architecture
 
@@ -15,6 +15,9 @@ A reusable Terraform configuration for a custom VPC with public and private subn
  route table:                        route table:
    10.50.0.0/16 → local                10.50.0.0/16 → local
    0.0.0.0/0    → Internet Gateway
+   │
+ [ t3-web ]  nginx on port 80
+ security group: HTTP from <MY_IP>/32 only
 ```
 
 | Resource | Purpose |
@@ -24,22 +27,29 @@ A reusable Terraform configuration for a custom VPC with public and private subn
 | `aws_subnet.public` / `aws_subnet.private` | One subnet each in `eu-west-2a` |
 | `aws_route_table.public` + association | Default route to the Internet Gateway |
 | `aws_route_table.private` + association | Local route only – no path to or from the internet |
+| `aws_security_group.web` | Security group for the web server |
+| `aws_vpc_security_group_ingress_rule.http_from_me` | TCP 80 from a single `/32` |
+| `aws_vpc_security_group_egress_rule.all_out` | Outbound access for package installation |
+| `aws_instance.web` | `t4g.nano` Ubuntu 24.04 (arm64), public IP, IMDSv2 required, nginx installed via `user_data` |
 
 ## Design decisions
 
 - **Main route table left private.** Both subnets have explicit route table associations, so any subnet added later without one defaults to private.
-- **No automatic public IPs.** `map_public_ip_on_launch` is off; instances get a public IP only when explicitly requested.
-- **Validated inputs.** `vpc_cidr` is checked before any resources are created.
-- **Outputs** expose the VPC and subnet IDs for use by other configurations and scripts.
+- **No automatic public IPs.** `map_public_ip_on_launch` is off; the web server requests its public IP explicitly.
+- **Least-privilege ingress.** HTTP is allowed from one `/32` only. The address is a required input with no default, so no personal value is stored in the code and the template cannot run without one.
+- **Separate security group rule resources** rather than inline rules, so each rule is planned, reviewed and changed independently.
+- **IMDSv2 required** on the instance.
+- **Validated inputs.** `vpc_cidr` and `my_ip_cidr` are checked before any resources are created.
 
 ## Usage
 
 ```bash
+cp terraform.tfvars.example terraform.tfvars   # set my_ip_cidr to your public IP /32
 terraform init
 terraform validate
 terraform plan -out=tfplan
 terraform apply tfplan
-terraform output
+terraform output web_url
 
 terraform plan -destroy -out=tfplan
 terraform apply tfplan
@@ -47,20 +57,21 @@ terraform apply tfplan
 
 ## Verification
 
-- Invalid input (`vpc_cidr=banana`) rejected by the validation rule before planning.
-- Re-running `plan` after `apply` reported no changes.
+- Invalid CIDR input rejected by variable validation before planning.
 - Subnets, CIDRs and route table associations confirmed with the AWS CLI and the VPC resource map.
-- After `destroy`, a tag-based query confirmed no `Lesson=t3` resources remained.
+- Web server returned `HTTP 200` from nginx at the `web_url` output, from the allowed IP.
+- **Security group tested by removal:** replacing the allowed IP with a different address produced an in-place update of the single rule only, and connections then timed out.
+- After `destroy`, each resource was confirmed deleted with the EC2 `describe-*` APIs.
 
 ## Problems found and fixed
 
-- **Built manually first.** The network was first created and torn down with individual AWS CLI commands to understand each dependency. This required manual ID tracking and teardown ordering, and exposed a non-idempotent step that failed on re-run – the issues Terraform's state and dependency graph address.
+- **Tag-based cleanup check reported deleted resources.** After `destroy`, the Resource Groups Tagging API still listed the terminated instance and deleted subnet. Querying EC2 directly confirmed they were gone; the tagging index updates asynchronously, so teardown is now verified against the service APIs.
 
-## Known limitation
+## Known limitations
 
-Subnet ranges are not validated against the VPC range. With a different `vpc_cidr`, `plan` succeeds but `apply` would fail partway through. Planned fix: derive subnet ranges from `vpc_cidr` using `cidrsubnet()`.
+- Subnet ranges are not validated against the VPC range. With a different `vpc_cidr`, `plan` succeeds but `apply` would fail partway through. Planned fix: derive subnet ranges from `vpc_cidr` using `cidrsubnet()`.
+- HTTP only; no TLS.
 
 ## Roadmap
 
-- Security group and web server in the public subnet
 - Python (boto3) script that classifies subnets as public or private from their route tables

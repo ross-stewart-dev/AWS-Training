@@ -6,7 +6,7 @@ AWS and DevOps projects built, tested and torn down on a live AWS account, with 
 
 | Project | What it shows |
 |---|---|
-| [`terraform/t3-vpc-web-server`](terraform/t3-vpc-web-server) | Reusable VPC with public and private subnets, explicit route tables, validated inputs and outputs |
+| [`terraform/t3-vpc-web-server`](terraform/t3-vpc-web-server) | Reusable VPC with public and private subnets and an nginx web server locked to a single IP by a least-privilege security group |
 | [`terraform/t2-first-server`](terraform/t2-first-server) | EC2 instance with data-source AMI lookup, IMDSv2, default tagging, saved plans and drift detection |
 | [`cloudtrail`](cloudtrail) | S3 bucket policy for CloudTrail logging, scoped with `aws:SourceArn` to prevent confused deputy access |
 
@@ -26,7 +26,7 @@ AWS and DevOps projects built, tested and torn down on a live AWS account, with 
 ├── cloudtrail/              # CloudTrail S3 bucket policy
 ├── terraform/
 │   ├── t2-first-server/     # First Terraform project
-│   └── t3-vpc-web-server/   # Custom VPC
+│   └── t3-vpc-web-server/   # Custom VPC and web server
 ├── NOTES.md                 # Revision notes for each lesson
 └── README.md
 ```
@@ -40,7 +40,7 @@ AWS (EC2, S3, IAM, CloudTrail, Budgets) · Terraform · AWS CLI · Git & GitHub 
 - [x] AWS account baseline: MFA, budgets, audit logging
 - [x] Git team workflow and branch protection
 - [x] Terraform fundamentals: init, plan, apply, drift, destroy
-- [ ] Networking: VPCs, subnets, routing, security groups
+- [x] Networking: VPCs, subnets, routing, security groups
 - [ ] Terraform: load-balanced clusters, remote state, modules, secrets, testing
 - [ ] CI/CD: GitHub Actions with OIDC (no stored AWS keys)
 - [ ] Containers: Docker, ECS, Kubernetes
