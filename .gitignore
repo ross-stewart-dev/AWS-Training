@@ -1,4 +1,4 @@
-# Terrform plan files
+# Terraform plan files
 tfplan
 *.tfplan
 
@@ -19,3 +19,8 @@ credentials
 
 # --- OS / editor ---
 .DS_Store
+
+# --- Python ---
+.venv/
+__pycache__/
+*.pyc
