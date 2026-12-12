@@ -1,5 +1,5 @@
 """List every subnet in the current region and classify it as public or private
-from it's route table"""
+from its route table"""
 
 import boto3
 
