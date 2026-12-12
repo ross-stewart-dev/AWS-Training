@@ -6,6 +6,7 @@ AWS and DevOps projects built, tested and torn down on a live AWS account, with 
 
 | Project | What it shows |
 |---|---|
+| [`python`](python) | Python (boto3) audit that classifies every subnet as public or private from its effective route table |
 | [`terraform/t3-vpc-web-server`](terraform/t3-vpc-web-server) | Reusable VPC with public and private subnets and an nginx web server locked to a single IP by a least-privilege security group |
 | [`terraform/t2-first-server`](terraform/t2-first-server) | EC2 instance with data-source AMI lookup, IMDSv2, default tagging, saved plans and drift detection |
 | [`cloudtrail`](cloudtrail) | S3 bucket policy for CloudTrail logging, scoped with `aws:SourceArn` to prevent confused deputy access |
@@ -24,6 +25,7 @@ AWS and DevOps projects built, tested and torn down on a live AWS account, with 
 ```
 .
 ├── cloudtrail/              # CloudTrail S3 bucket policy
+├── python/                  # Python (boto3) tooling
 ├── terraform/
 │   ├── t2-first-server/     # First Terraform project
 │   └── t3-vpc-web-server/   # Custom VPC and web server
@@ -33,7 +35,7 @@ AWS and DevOps projects built, tested and torn down on a live AWS account, with 
 
 ## Tools
 
-AWS (EC2, S3, IAM, CloudTrail, Budgets) · Terraform · AWS CLI · Git & GitHub CLI · VS Code
+AWS (EC2, VPC, S3, IAM, CloudTrail, Budgets) · Terraform · Python (boto3) · AWS CLI · Git & GitHub CLI · VS Code
 
 ## Roadmap
 
