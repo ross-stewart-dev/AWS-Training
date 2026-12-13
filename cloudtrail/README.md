@@ -26,8 +26,3 @@ Both statements are restricted by an `aws:SourceArn` condition to a single named
 - `get-trail-status` confirmed the trail was logging.
 - Delivered `.json.gz` log files were listed and inspected, confirming API calls were recorded with caller identity and source IP.
 - Torn down in dependency order: trail, then bucket contents, then bucket.
-
-## Problems found and fixed
-
-- **Trail created but not logging.** A new trail records nothing until `start-logging` is called; confirmed with `get-trail-status` rather than assuming.
-- **Console and CLI disagreed** on whether the bucket policy was attached. The CLI, which queries the API directly, was correct; the console view was stale.
