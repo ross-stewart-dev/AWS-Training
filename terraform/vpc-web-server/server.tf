@@ -23,8 +23,8 @@ resource "aws_instance" "web" {
   #!/bin/bash
   apt-get-update
   apt-get install -y nginx
-  echo "<h1>Hello from T3</h1>" > var/www/html/index.html
+  echo "<h1>Hello from vpc-web-server</h1>" > /var/www/html/index.html
   EOF
 
-  tags = { Name = "t3-web" }
+  tags = { Name = "web-server" }
 }

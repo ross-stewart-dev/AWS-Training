@@ -14,9 +14,9 @@ provider "aws" {
 
   default_tags {
     tags = {
-      Project   = "aws-training"
-      ManagedBy = "terraform"
-      Lesson    = "t3"
+      Project     = "vpc-web-server"
+      Environment = "lab"
+      ManagedBy   = "terraform"
     }
   }
 }

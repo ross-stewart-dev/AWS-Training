@@ -39,7 +39,7 @@ vpc-<id> subnet-<id> 172.31.0.0/20 eu-west-2c PUBLIC
 
 ### Verification
 
-Tested against a VPC with known answers (the [T3 network](../terraform/t3-vpc-web-server)) alongside the default VPC, covering all three cases:
+Tested against a VPC with known answers (the [VPC web server network](../terraform/vpc-web-server)) alongside the default VPC, covering all three cases:
 
 | Case | Expected | Result |
 |---|---|---|

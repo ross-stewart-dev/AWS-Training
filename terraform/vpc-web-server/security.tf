@@ -1,9 +1,9 @@
 resource "aws_security_group" "web" {
-  name        = "t3-web-sg"
+  name        = "web-web-sg"
   description = "Web server: HTTP from my IP only"
   vpc_id      = aws_vpc.main.id
 
-  tags = { Name = "t3-web-sg" }
+  tags = { Name = "web-web-sg" }
 }
 
 resource "aws_vpc_security_group_ingress_rule" "http_from_me" {

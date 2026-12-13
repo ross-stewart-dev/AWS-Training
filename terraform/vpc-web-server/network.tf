@@ -3,13 +3,13 @@ resource "aws_vpc" "main" {
   enable_dns_support   = true
   enable_dns_hostnames = true
 
-  tags = { Name = "t3-vpc" }
+  tags = { Name = "web-vpc" }
 }
 
 resource "aws_internet_gateway" "main" {
   vpc_id = aws_vpc.main.id
 
-  tags = { Name = "t3-igw" }
+  tags = { Name = "web-igw" }
 }
 
 resource "aws_subnet" "public" {
@@ -17,7 +17,7 @@ resource "aws_subnet" "public" {
   cidr_block        = var.public_subnet_cidr
   availability_zone = var.az
 
-  tags = { Name = "t3-public-a" }
+  tags = { Name = "web-public-a" }
 }
 
 resource "aws_subnet" "private" {
@@ -25,7 +25,7 @@ resource "aws_subnet" "private" {
   cidr_block        = var.private_subnet_cidr
   availability_zone = var.az
 
-  tags = { Name = "t3-private-a" }
+  tags = { Name = "web-private-a" }
 }
 
 resource "aws_route_table" "public" {
@@ -36,13 +36,13 @@ resource "aws_route_table" "public" {
     gateway_id = aws_internet_gateway.main.id
   }
 
-  tags = { Name = "t3-public-rt" }
+  tags = { Name = "web-public-rt" }
 }
 
 resource "aws_route_table" "private" {
   vpc_id = aws_vpc.main.id
 
-  tags = { Name = "t3-private-rt" }
+  tags = { Name = "web-private-rt" }
 }
 
 resource "aws_route_table_association" "public" {

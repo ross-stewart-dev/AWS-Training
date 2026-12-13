@@ -7,8 +7,8 @@ AWS and DevOps projects built, tested and torn down on a live AWS account, with 
 | Project | What it shows |
 |---|---|
 | [`python`](python) | Python (boto3) audits: subnet exposure (public vs private from the effective route table) and tag compliance |
-| [`terraform/t3-vpc-web-server`](terraform/t3-vpc-web-server) | Reusable VPC with public and private subnets and an nginx web server locked to a single IP by a least-privilege security group |
-| [`terraform/t2-first-server`](terraform/t2-first-server) | EC2 instance with data-source AMI lookup, IMDSv2, default tagging, saved plans and drift detection |
+| [`terraform/vpc-web-server`](terraform/vpc-web-server) | Reusable VPC with public and private subnets and an nginx web server locked to a single IP by a least-privilege security group |
+| [`terraform/ec2-baseline`](terraform/ec2-baseline) | EC2 instance with data-source AMI lookup, IMDSv2, default tagging, saved plans and drift detection |
 | [`cloudtrail`](cloudtrail) | S3 bucket policy for CloudTrail logging, scoped with `aws:SourceArn` to prevent confused deputy access |
 
 ## Practices used throughout
@@ -27,9 +27,8 @@ AWS and DevOps projects built, tested and torn down on a live AWS account, with 
 ├── cloudtrail/              # CloudTrail S3 bucket policy
 ├── python/                  # Python (boto3) tooling
 ├── terraform/
-│   ├── t2-first-server/     # First Terraform project
-│   └── t3-vpc-web-server/   # Custom VPC and web server
-├── NOTES.md                 # Revision notes for each lesson
+│   ├── ec2-baseline/        # Hardened EC2 instance
+│   └── vpc-web-server/      # Custom VPC and web server
 └── README.md
 ```
 
