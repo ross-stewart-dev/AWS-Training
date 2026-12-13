@@ -1,4 +1,4 @@
-# T3 – VPC and web server
+# VPC and web server
 
 A reusable Terraform configuration for a custom VPC with public and private subnets in `eu-west-2`, and an nginx web server in the public subnet that only accepts HTTP from a single, caller-supplied IP address.
 
@@ -16,7 +16,7 @@ A reusable Terraform configuration for a custom VPC with public and private subn
    10.50.0.0/16 → local                10.50.0.0/16 → local
    0.0.0.0/0    → Internet Gateway
    │
- [ t3-web ]  nginx on port 80
+ [ web-server ]  nginx on port 80
  security group: HTTP from <MY_IP>/32 only
 ```
 
@@ -63,7 +63,7 @@ terraform apply tfplan
 - **Security group tested by removal:** replacing the allowed IP with a different address produced an in-place update of the single rule only, and connections then timed out.
 - After `destroy`, each resource was confirmed deleted with the EC2 `describe-*` APIs.
 
-## Problems found and fixed
+## Notable findings
 
 - **Tag-based cleanup check reported deleted resources.** After `destroy`, the Resource Groups Tagging API still listed the terminated instance and deleted subnet. Querying EC2 directly confirmed they were gone; the tagging index updates asynchronously, so teardown is now verified against the service APIs.
 
@@ -71,7 +71,3 @@ terraform apply tfplan
 
 - Subnet ranges are not validated against the VPC range. With a different `vpc_cidr`, `plan` succeeds but `apply` would fail partway through. Planned fix: derive subnet ranges from `vpc_cidr` using `cidrsubnet()`.
 - HTTP only; no TLS.
-
-## Roadmap
-
-- Python (boto3) script that classifies subnets as public or private from their route tables
