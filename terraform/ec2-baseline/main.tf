@@ -45,6 +45,10 @@ resource "aws_instance" "first" {
     http_tokens = "required"
   }
 
+  root_block_device {
+    encrypted = true
+  }
+
   tags = {
     Name = "ec2-baseline"
   }

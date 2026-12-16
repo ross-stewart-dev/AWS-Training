@@ -43,14 +43,25 @@ jobs:
       - run: terraform init -backend=false
 
       - run: terraform validate
-    
+
+  scan:
+    needs: changes
+    if: needs.changes.outputs.terraform == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - run: docker run --rm -v "$PWD:/src" -w /src aquasec/trivy:0.77.0 config --exit-code 1 terraform/
+
   terraform-ok:
-    needs: [changes, validate]
+    needs: [changes, validate, scan]
     if: always()
     runs-on: ubuntu-latest
     steps:
       - run: |
           echo "changes:  ${{ needs.changes.result }}"
           echo "validate: ${{ needs.validate.result }}"
+          echo "scan:     ${{ needs.scan.result }}"
           if [ "${{ needs.changes.result }}" != "success" ]; then exit 1; fi
           if [ "${{ needs.validate.result }}" != "success" ] && [ "${{ needs.validate.result }}" != "skipped" ]; then exit 1; fi
+          if [ "${{needs.scan.result }}" != "success" ] && [ "${{ needs.scan.result }}" != "skipped" ]; then exit 1; fi
