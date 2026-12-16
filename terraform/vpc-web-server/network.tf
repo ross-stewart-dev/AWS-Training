@@ -1,3 +1,6 @@
+# Deferred (issue #15): VPC Flow Logs to be added with the observability work (needs a log
+# destination, IAM role and retention policy). Expires so the finding resurfaces.
+#trivy:ignore:AWS-0178:exp:2027-03-31
 resource "aws_vpc" "main" {
   cidr_block           = var.vpc_cidr
   enable_dns_support   = true

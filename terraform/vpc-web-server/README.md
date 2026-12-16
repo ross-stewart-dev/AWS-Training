@@ -38,7 +38,8 @@ A reusable Terraform configuration for a custom VPC with public and private subn
 - **No automatic public IPs.** `map_public_ip_on_launch` is off; the web server requests its public IP explicitly.
 - **Least-privilege ingress.** HTTP is allowed from one `/32` only. The address is a required input with no default, so no personal value is stored in the code and the template cannot run without one.
 - **Separate security group rule resources** rather than inline rules, so each rule is planned, reviewed and changed independently.
-- **IMDSv2 required** on the instance.
+- **Restricted egress.** Outbound traffic is limited to TCP 80 and 443 for package installation. The destination cannot be narrowed to fixed addresses because package mirrors change; this is recorded as an accepted risk inline, where the security scanner's suppression is justified.
+- **IMDSv2 required** and the root volume encrypted.
 - **Validated inputs.** `vpc_cidr` and `my_ip_cidr` are checked before any resources are created.
 
 ## Usage
@@ -71,3 +72,4 @@ terraform apply tfplan
 
 - Subnet ranges are not validated against the VPC range. With a different `vpc_cidr`, `plan` succeeds but `apply` would fail partway through. Planned fix: derive subnet ranges from `vpc_cidr` using `cidrsubnet()`.
 - HTTP only; no TLS.
+- VPC Flow Logs not yet enabled (tracked in issue #15). The scanner finding is suppressed with an expiry date, so it resurfaces automatically if not completed.

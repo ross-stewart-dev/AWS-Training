@@ -21,10 +21,14 @@ resource "aws_instance" "web" {
 
   user_data = <<-EOF
   #!/bin/bash
-  apt-get-update
+  apt-get update
   apt-get install -y nginx
   echo "<h1>Hello from vpc-web-server</h1>" > /var/www/html/index.html
   EOF
+
+  root_block_device {
+    encrypted = true
+  }
 
   tags = { Name = "web-server" }
 }

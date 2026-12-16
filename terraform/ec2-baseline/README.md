@@ -6,7 +6,7 @@ A single EC2 instance in `eu-west-2`, defined in Terraform.
 
 | Resource | Details |
 |---|---|
-| `aws_instance.first` | `t4g.nano` (Graviton/arm64), Ubuntu 24.04, no public IP, IMDSv2 required |
+| `aws_instance.first` | `t4g.nano` (Graviton/arm64), Ubuntu 24.04, no public IP, IMDSv2 required, encrypted root volume |
 
 Data sources (read only):
 - `data.aws_ami.ubuntu` – latest official Ubuntu 24.04 arm64 image, filtered by Canonical's owner ID, so no AMI ID is hardcoded.
