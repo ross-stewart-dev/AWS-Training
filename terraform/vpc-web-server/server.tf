@@ -27,7 +27,7 @@ resource "aws_instance" "web" {
   EOF
 
   root_block_device {
-    encrypted = true
+    encrypted = false
   }
 
   tags = { Name = "web-server" }
