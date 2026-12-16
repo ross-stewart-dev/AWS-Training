@@ -5,6 +5,7 @@ import boto3
 
 REQUIRED_TAGS = ["Name", "Project"]
 
+
 def missing_tags(resource):
     tag_names = []
     for tag in resource.get("Tags", []):
@@ -15,6 +16,7 @@ def missing_tags(resource):
         if required not in tag_names:
             missing.append(required)
     return missing
+
 
 ec2 = boto3.client("ec2")
 vpcs = ec2.describe_vpcs()["Vpcs"]

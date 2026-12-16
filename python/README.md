@@ -10,7 +10,15 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Scripts use the standard AWS credential chain and region configuration. Dependencies are pinned in `requirements.txt`.
+Scripts use the standard AWS credential chain and region configuration. Runtime dependencies are pinned in `requirements.txt`; development tools in `requirements-dev.txt`.
+
+Code is linted and formatted with [ruff](https://docs.astral.sh/ruff/), enforced on every pull request:
+
+```bash
+pip install -r requirements-dev.txt
+ruff check .
+ruff format --check .
+```
 
 ---
 
