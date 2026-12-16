@@ -17,6 +17,7 @@ AWS and DevOps projects built, tested and torn down on a live AWS account, with 
 - **Security by default** – IMDSv2, account-level S3 Block Public Access, least-privilege policies, private-by-default networking.
 - **Cost control** – AWS Budgets alerting, consistent tagging, and every environment destroyed after testing.
 - **No secrets in Git** – `git-secrets` pre-commit scanning, state and plan files ignored, placeholders for account identifiers.
+- **Continuous integration** – every pull request runs automated checks in GitHub Actions: Terraform formatting and validation for each project, and Python linting and formatting with ruff. Changes cannot merge into `main` unless they pass.
 - **Team workflow** – branch and pull request for every change, protected `main`, squash merges, [Conventional Commits](https://www.conventionalcommits.org/).
 - **Verification** – every change confirmed against live AWS state.
 
@@ -34,7 +35,7 @@ AWS and DevOps projects built, tested and torn down on a live AWS account, with 
 
 ## Tools
 
-AWS (EC2, VPC, S3, IAM, CloudTrail, Budgets) · Terraform · Python (boto3) · AWS CLI · Git & GitHub CLI · VS Code
+AWS (EC2, VPC, S3, IAM, CloudTrail, Budgets) · Terraform · Python (boto3, ruff) · GitHub Actions · AWS CLI · Git & GitHub CLI · VS Code
 
 ## Roadmap
 
