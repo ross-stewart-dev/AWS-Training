@@ -1,15 +1,15 @@
 # EC2 baseline
 
-A single EC2 instance in `eu-west-2`, defined in Terraform.
+A hardened baseline EC2 instance in `eu-west-2`: private, encrypted and metadata-protected by default.
 
 ## What it builds
 
 | Resource | Details |
 |---|---|
-| `aws_instance.first` | `t4g.nano` (Graviton/arm64), Ubuntu 24.04, no public IP, IMDSv2 required, encrypted root volume |
+| `aws_instance.baseline` | `t4g.nano` (Graviton/arm64), Ubuntu 24.04, no public IP, IMDSv2 required, encrypted root volume |
 
 Data sources (read only):
-- `data.aws_ami.ubuntu` – latest official Ubuntu 24.04 arm64 image, filtered by Canonical's owner ID, so no AMI ID is hardcoded.
+- `data.aws_ami.ubuntu` – latest official Ubuntu 24.04 arm64 image, restricted to Canonical's owner ID.
 - `data.aws_subnet.default` – the default subnet in `eu-west-2a`.
 
 All resources receive `Project`, `Environment` and `ManagedBy` tags via the provider's `default_tags`.
@@ -27,7 +27,6 @@ terraform apply tfplan
 
 ## Verification
 
-- Re-running `plan` after `apply` reported no changes.
 - **Drift detection:** a tag changed outside Terraform was detected by `plan` and reverted by `apply`.
 - After `destroy`, a tag-based query confirmed nothing tagged `Project=ec2-baseline` was running.
 

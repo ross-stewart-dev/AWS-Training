@@ -36,7 +36,7 @@ data "aws_subnet" "default" {
   availability_zone = "eu-west-2a"
 }
 
-resource "aws_instance" "first" {
+resource "aws_instance" "baseline" {
   ami                         = data.aws_ami.ubuntu.id
   instance_type               = "t4g.nano"
   associate_public_ip_address = false

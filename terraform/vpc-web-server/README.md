@@ -29,8 +29,8 @@ A reusable Terraform configuration for a custom VPC with public and private subn
 | `aws_route_table.private` + association | Local route only – no path to or from the internet |
 | `aws_security_group.web` | Security group for the web server |
 | `aws_vpc_security_group_ingress_rule.http_from_me` | TCP 80 from a single `/32` |
-| `aws_vpc_security_group_egress_rule.all_out` | Outbound access for package installation |
-| `aws_instance.web` | `t4g.nano` Ubuntu 24.04 (arm64), public IP, IMDSv2 required, nginx installed via `user_data` |
+| `aws_vpc_security_group_egress_rule.http_out` / `https_out` | Outbound TCP 80 and 443 only, for package installation |
+| `aws_instance.web` | `t4g.nano` Ubuntu 24.04 (arm64), public IP, IMDSv2 required, encrypted root volume, nginx installed via `user_data` |
 
 ## Design decisions
 
@@ -38,7 +38,7 @@ A reusable Terraform configuration for a custom VPC with public and private subn
 - **No automatic public IPs.** `map_public_ip_on_launch` is off; the web server requests its public IP explicitly.
 - **Least-privilege ingress.** HTTP is allowed from one `/32` only. The address is a required input with no default, so no personal value is stored in the code and the template cannot run without one.
 - **Separate security group rule resources** rather than inline rules, so each rule is planned, reviewed and changed independently.
-- **Restricted egress.** Outbound traffic is limited to TCP 80 and 443 for package installation. The destination cannot be narrowed to fixed addresses because package mirrors change; this is recorded as an accepted risk inline, where the security scanner's suppression is justified.
+- **Restricted egress.** Outbound traffic is limited to TCP 80 and 443 for package installation. The destination cannot be narrowed to fixed addresses because package mirrors change; the scanner suppression for this rule is scoped to these two rules and carries a written justification.
 - **IMDSv2 required** and the root volume encrypted.
 - **Validated inputs.** `vpc_cidr` and `my_ip_cidr` are checked before any resources are created.
 
@@ -62,6 +62,7 @@ terraform apply tfplan
 - Subnets, CIDRs and route table associations confirmed with the AWS CLI and the VPC resource map.
 - Web server returned `HTTP 200` from nginx at the `web_url` output, from the allowed IP.
 - **Security group tested by removal:** replacing the allowed IP with a different address produced an in-place update of the single rule only, and connections then timed out.
+- **Security scanning in CI:** Trivy reports no findings; a deliberately unencrypted root volume was blocked by the pipeline.
 - After `destroy`, each resource was confirmed deleted with the EC2 `describe-*` APIs.
 
 ## Notable findings
