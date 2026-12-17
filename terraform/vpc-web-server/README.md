@@ -4,20 +4,21 @@ A reusable Terraform configuration for a custom VPC with public and private subn
 
 ## Architecture
 
-```
-                  Internet
-                     │
-              [ Internet Gateway ]
-                     │
-   ┌──────────── VPC 10.50.0.0/16 ────────────┐
-   │                                           │
- Public subnet 10.50.10.0/24         Private subnet 10.50.20.0/24
- route table:                        route table:
-   10.50.0.0/16 → local                10.50.0.0/16 → local
-   0.0.0.0/0    → Internet Gateway
-   │
- [ web-server ]  nginx on port 80
- security group: HTTP from <MY_IP>/32 only
+```mermaid
+flowchart TB
+    internet((Internet))
+    igw[Internet Gateway]
+
+    subgraph vpc["VPC 10.50.0.0/16"]
+        subgraph public["Public subnet 10.50.10.0/24"]
+            web[web-server]
+        end
+        subgraph private["Private subnet 10.50.20.0/24"]
+            isolated[No route to the internet]
+        end
+    end
+
+    internet -->|"HTTP :80 from &lt;MY_IP&gt;/32"| igw --> web
 ```
 
 | Resource | Purpose |
