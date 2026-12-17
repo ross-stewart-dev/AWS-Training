@@ -21,6 +21,26 @@ AWS and DevOps projects built, tested and torn down on a live AWS account, with 
 - **Team workflow** – branch and pull request for every change, protected `main`, squash merges, [Conventional Commits](https://www.conventionalcommits.org/).
 - **Verification** – every change confirmed against live AWS state, and every pipeline check proven with a negative test that it blocks bad changes.
 
+## CI pipeline
+
+Every pull request runs these checks. `main` is protected: a change can only merge when both required checks pass.
+
+```mermaid
+flowchart LR
+    pr([Pull request]) --> changes{"changes<br/>Terraform files changed?"}
+    changes -->|yes| validate["validate<br/>fmt · init · validate<br/>one job per project"]
+    changes -->|yes| scan["scan<br/>Trivy security scan"]
+    changes -->|no| skipped[validate and scan skipped]
+    validate --> gate{{"terraform-ok<br/>required check"}}
+    scan --> gate
+    skipped --> gate
+    pr --> lint{{"lint<br/>ruff check · ruff format<br/>required check"}}
+    gate -->|pass| main[(main)]
+    lint -->|pass| main
+```
+
+The `terraform-ok` gate always reports a result, so pull requests that do not touch Terraform are never left waiting on skipped checks.
+
 ## Repository layout
 
 ```

@@ -2,7 +2,22 @@
 
 A hardened baseline EC2 instance in `eu-west-2`: private, encrypted and metadata-protected by default.
 
-## What it builds
+## Architecture
+
+```mermaid
+flowchart TB
+    ami[("Ubuntu 24.04 arm64 AMI<br/>Canonical owner ID")]
+
+    subgraph vpc["Default VPC"]
+        subgraph subnet["Default subnet eu-west-2a"]
+            ec2["ec2-baseline<br/>t4g.nano · IMDSv2 required<br/>encrypted root volume · no public IP"]
+        end
+    end
+
+    ami -.->|data source lookup| ec2
+```
+
+### Resources
 
 | Resource | Details |
 |---|---|

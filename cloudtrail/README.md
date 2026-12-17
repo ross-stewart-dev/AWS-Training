@@ -2,6 +2,15 @@
 
 S3 bucket policy allowing a CloudTrail trail to deliver API audit logs to a dedicated, private S3 bucket.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    api["AWS API calls<br/>console · CLI · SDK"] --> trail["CloudTrail trail<br/>log file validation"]
+    trail -->|"s3:PutObject<br/>allowed only when aws:SourceArn = this trail"| bucket[("S3 bucket &lt;LOG_BUCKET&gt;<br/>Block Public Access")]
+    other["Any other trail or account"] -.->|"no matching SourceArn: not allowed"| bucket
+```
+
 ## Policy
 
 [`bucket-policy.json`](bucket-policy.json) grants the CloudTrail service two permissions:
