@@ -2,6 +2,16 @@
 
 Read-only boto3 scripts for auditing an AWS account. Both use only `Describe*` calls, so they can run with a read-only IAM role.
 
+## How the audits work
+
+```mermaid
+flowchart LR
+    scripts["audit_subnets.py<br/>tag_audit.py"] -->|"Describe* calls only<br/>read-only"| api[EC2 API]
+    api --> data["subnets · route tables<br/>VPCs · security groups"]
+    data --> rules{"rules<br/>0.0.0.0/0 route to igw-?<br/>required tags present?"}
+    rules --> report["report<br/>PUBLIC / private<br/>missing tags"]
+```
+
 ## Setup
 
 ```bash
